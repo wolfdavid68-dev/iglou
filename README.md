@@ -2,7 +2,7 @@
 
 Inventaire partagé du frigo et du congélateur, par « maisons » : chaque membre voit en direct ce qu'il reste, ce qui manque, et la liste de courses qui en découle.
 
-- **Stack** : Expo SDK 57 · React Native 0.86 · Expo Router · Uniwind (Tailwind 4) · Convex (base de données temps réel + Convex Auth) · PWA hébergée sur un VPS Hostinger (Caddy).
+- **Stack** : Expo SDK 57 · React Native 0.86 · Expo Router · Uniwind (Tailwind 4) · Convex (base de données temps réel + Convex Auth) · PWA hébergée sur Vercel.
 - **Cahier des charges** : [`docs/cahier-des-charges.md`](docs/cahier-des-charges.md).
 - **Sécurité** : l'app ne contient que l'adresse publique du serveur Convex. Toutes les autorisations sont vérifiées côté serveur, dans les fonctions du dossier [`convex/`](convex/) (voir `convex/acces.ts`).
 
@@ -52,26 +52,16 @@ Le nom de paquet Android `biz.iglou` est **provisoire** : à changer dans `app.j
 
 ## Publication
 
-La GitHub Action [`publier-pwa.yml`](.github/workflows/publier-pwa.yml) (« Publier iglou ») publie tout à chaque fusion sur `master` : vérifications (types, lint, tests), serveur Convex de production (`npx convex deploy`, si le secret `CONVEX_DEPLOY_KEY` existe), puis la PWA. Elle se relance à la main depuis l'onglet **Actions** → *Publier iglou* → *Run workflow*, et une session Claude Code peut la lancer de la même façon (voir `AGENTS.md`).
+La GitHub Action [`publier-pwa.yml`](.github/workflows/publier-pwa.yml) (« Publier iglou ») publie tout à chaque fusion sur `master` : vérifications (types, lint, tests), puis serveur Convex de production (`npx convex deploy`, si le secret `CONVEX_DEPLOY_KEY` existe). L'action se relance à la main depuis l'onglet **Actions** → *Publier iglou* → *Run workflow*, et une session Claude Code peut la lancer de la même façon (voir `AGENTS.md`). La PWA, elle, est publiée en parallèle par Vercel.
 
-### Site web sur le VPS Hostinger
+### Site web sur Vercel
 
-La PWA et les pages publiques sont servies par le VPS (`2.25.12.11`) à l'adresse **https://iglou.mediurg.systems**, par [Caddy](https://caddyserver.com) (HTTPS automatique) :
+La PWA et les pages publiques sont servies par [Vercel](https://vercel.com) à l'adresse **https://iglou.mediurg.systems** (projet Vercel `iglou`, relié à ce dépôt) :
 
-1. L'action construit le site (`npx expo export -p web`, puis [`scripts/paquet-web.sh`](scripts/paquet-web.sh)) et le dépose dans la release **`site-web`** du dépôt (ne pas la supprimer).
-2. Sur le VPS, `iglou-maj` vérifie toutes les 2 minutes si la version a changé, contrôle l'empreinte, installe la nouvelle version et bascule d'un coup (les 3 dernières sont gardées).
+1. À chaque fusion sur `master`, Vercel construit le site (`npx expo export -p web`, puis [`scripts/paquet-web.sh`](scripts/paquet-web.sh)) et le met en production. Chaque pull request reçoit une adresse de prévisualisation.
+2. [`vercel.json`](vercel.json) règle le reste : adresses sans `.html`, fiches `/aliment/…`, `/appareil/…`, `/recette/…`, page 404, `Cache-Control: no-cache` pour que chaque publication se voie tout de suite.
 
-Aucune clé n'est nécessaire : ni clé du VPS dans GitHub, ni clé GitHub sur le VPS.
-
-**Installation (une fois)** : dans hPanel → VPS → *Terminal* (ou en SSH, en root) :
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/wolfdavid68-dev/iglou/master/deploy/vps/installer.sh | bash -s -- iglou.mediurg.systems
-```
-
-Le script ([`deploy/vps/installer.sh`](deploy/vps/installer.sh)) installe Caddy, sa configuration (adresses sans `.html`, fiches `/aliment/…`, `/appareil/…`, `/recette/…`, page 404) et la mise à jour automatique. Le relancer est sans danger. Le DNS `iglou.mediurg.systems` → `2.25.12.11` est géré dans hPanel (zone DNS de `mediurg.systems`).
-
-Sur le VPS : `systemctl status iglou-maj.timer` (mises à jour), `journalctl -u iglou-maj` (journal), `sudo iglou-maj` (forcer une vérification).
+Sur Vercel, la variable `EXPO_PUBLIC_CONVEX_URL` (adresse publique du serveur Convex de production) est définie dans les réglages du projet. Le domaine `iglou.mediurg.systems` est ajouté au projet Vercel ; son enregistrement DNS est géré dans hPanel (zone DNS de `mediurg.systems`).
 
 ## Organisation du code
 
