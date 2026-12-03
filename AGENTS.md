@@ -45,11 +45,11 @@ Docs: https://docs.expo.dev/eas/index.md
 Publishing has two parts, both triggered by every push to `master`:
 
 - The GitHub Action `.github/workflows/publier-pwa.yml` (« Publier iglou »): checks, then `npx convex deploy` to the **production** Convex deployment `grateful-fennec-82` (when the `CONVEX_DEPLOY_KEY` secret is set).
-- Vercel (Git integration on this repository) builds and serves the PWA at https://iglou.mediurg.systems, using `vercel.json` (`npx expo export -p web` + `scripts/paquet-web.sh`, output `dist/`). Every pull request gets a Vercel preview URL.
+- Vercel (Git integration on this repository) builds and serves the PWA at https://iglou.vercel.app, using `vercel.json` (`npx expo export -p web` + `scripts/paquet-web.sh`, output `dist/`). Every pull request gets a Vercel preview URL.
 
 - Never deploy from the session itself (`npx convex deploy`, `vercel deploy`…): publishing goes only through a merge to `master` (or the workflow for Convex).
 - To publish, only when the user explicitly asks for it in the current conversation (it changes production): merge the work into `master`. To redeploy only Convex, trigger the workflow on `master` through the GitHub API (`workflow_dispatch`, e.g. the `actions_run_trigger` tool with `method: run_workflow`, `workflow_id: publier-pwa.yml`, `ref: master`).
-- Then follow the run (`actions_list` / `get_job_logs`) and the Vercel deployment of the merge commit, and report the outcome (check https://iglou.mediurg.systems).
+- Then follow the run (`actions_list` / `get_job_logs`) and the Vercel deployment of the merge commit, and report the outcome (check https://iglou.vercel.app).
 - Android builds (EAS) are not part of this workflow.
 
 <!-- convex-ai-start -->

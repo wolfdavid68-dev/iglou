@@ -1,6 +1,6 @@
 # Publie iglou : vérifications puis serveur Convex de production (grateful-fennec-82).
 #
-# La PWA (https://iglou.mediurg.systems) est construite et publiée par Vercel,
+# La PWA (https://iglou.vercel.app) est construite et publiée par Vercel,
 # relié à ce dépôt : chaque fusion sur master part en production, chaque pull
 # request reçoit une adresse de prévisualisation. Réglages : vercel.json.
 #
@@ -60,7 +60,7 @@ jobs:
         run: |
           {
             echo "### iglou publié"
-            echo "- PWA : publiée par Vercel (https://iglou.mediurg.systems)"
+            echo "- PWA : publiée par Vercel (https://iglou.vercel.app)"
             if [ -n "$CONVEX_DEPLOY_KEY" ]; then echo "- Serveur Convex : grateful-fennec-82 (production)"; else echo "- Serveur Convex : **non publié** (secret CONVEX_DEPLOY_KEY absent)"; fi
             echo "- Commit : \`${GITHUB_SHA::7}\`"
           } >> "$GITHUB_STEP_SUMMARY"

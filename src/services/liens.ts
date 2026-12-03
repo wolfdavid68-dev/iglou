@@ -1,7 +1,7 @@
 import { openBrowserAsync } from 'expo-web-browser';
 
 /** Pages publiques (dossier `public/`), servies avec la PWA par Vercel (vercel.json). */
-export const SITE = 'https://iglou.mediurg.systems';
+export const SITE = 'https://iglou.vercel.app';
 export const LIEN_CONFIDENTIALITE = `${SITE}/confidentialite`;
 export const LIEN_SUPPRESSION_COMPTE = `${SITE}/suppression-compte`;
 

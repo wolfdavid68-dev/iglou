@@ -56,12 +56,12 @@ La GitHub Action [`publier-pwa.yml`](.github/workflows/publier-pwa.yml) (« Publ
 
 ### Site web sur Vercel
 
-La PWA et les pages publiques sont servies par [Vercel](https://vercel.com) à l'adresse **https://iglou.mediurg.systems** (projet Vercel `iglou`, relié à ce dépôt) :
+La PWA et les pages publiques sont servies par [Vercel](https://vercel.com) à l'adresse **https://iglou.vercel.app** (projet Vercel `iglou`, relié à ce dépôt) :
 
 1. À chaque fusion sur `master`, Vercel construit le site (`npx expo export -p web`, puis [`scripts/paquet-web.sh`](scripts/paquet-web.sh)) et le met en production. Chaque pull request reçoit une adresse de prévisualisation.
 2. [`vercel.json`](vercel.json) règle le reste : adresses sans `.html`, fiches `/aliment/…`, `/appareil/…`, `/recette/…`, page 404, `Cache-Control: no-cache` pour que chaque publication se voie tout de suite.
 
-Sur Vercel, la variable `EXPO_PUBLIC_CONVEX_URL` (adresse publique du serveur Convex de production) est définie dans les réglages du projet. Le domaine `iglou.mediurg.systems` est ajouté au projet Vercel ; son enregistrement DNS est géré dans hPanel (zone DNS de `mediurg.systems`).
+Sur Vercel, la variable `EXPO_PUBLIC_CONVEX_URL` (adresse publique du serveur Convex de production) est définie dans les réglages du projet.
 
 ## Organisation du code
 
