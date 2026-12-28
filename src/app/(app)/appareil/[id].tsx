@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { type ComponentRef, useEffect, useRef, useState, type ReactNode } from 'react';
 import { BackHandler, Platform, Pressable, View } from 'react-native';
 import { Gesture, GestureDetector, ScrollView } from 'react-native-gesture-handler';
 import Animated, { FadeIn, FadeInDown, useAnimatedStyle, useSharedValue } from 'react-native-reanimated';
@@ -142,11 +142,11 @@ function GrilleTiroirs({ maisonId, appareil, tiroirs, aliments, appareils, tousT
   const glisseRef = useRef<{ aliment: Aliment; cible: string | null } | null>(null);
   const x = useSharedValue(0);
   const y = useSharedValue(0);
-  const racine = useRef<View>(null);
+  const racine = useRef<ComponentRef<typeof View>>(null);
   const origine = useRef({ x: 0, y: 0 });
   // Cibles du panneau « Lâche dans… », mesurées dès qu'il s'affiche.
   const zones = useRef(new Map<string, Rect>());
-  const corbeille = useRef<View>(null);
+  const corbeille = useRef<ComponentRef<typeof View>>(null);
   const zoneCorbeille = useRef<Rect | null>(null);
 
   // Web : les aliments laissent le navigateur faire défiler la liste (`touchAction` « pan-y »),
@@ -224,7 +224,7 @@ function GrilleTiroirs({ maisonId, appareil, tiroirs, aliments, appareils, tousT
     if (tiroir) deplacerAvecAnnulation(maisonId, g.aliment, tiroir, tousTiroirs, auteur);
   };
 
-  const mesurer = (id: string, vue: View | null) => {
+  const mesurer = (id: string, vue: ComponentRef<typeof View> | null) => {
     vue?.measureInWindow((zx, zy, l, h) => {
       zones.current.set(id, { id, x: zx, y: zy, l, h });
     });
@@ -421,7 +421,7 @@ function PanneauCibles({
   cible: string | null;
   autreAppareil: boolean;
   bas: number;
-  mesurer: (id: string, vue: View | null) => void;
+  mesurer: (id: string, vue: ComponentRef<typeof View> | null) => void;
 }) {
   const classes = classesAppareil[appareil.type];
   const colonnes = tiroirs.length > MAX_UNE_COLONNE ? 2 : 1;
@@ -479,8 +479,8 @@ function PanneauCibles({
 }
 
 /** Case du panneau, mesurée à l'écran une fois placée (sauf le tiroir de départ). */
-function CaseCible({ onMesure, className, children }: { onMesure?: (vue: View | null) => void; className: string; children: ReactNode }) {
-  const vue = useRef<View>(null);
+function CaseCible({ onMesure, className, children }: { onMesure?: (vue: ComponentRef<typeof View> | null) => void; className: string; children: ReactNode }) {
+  const vue = useRef<ComponentRef<typeof View>>(null);
   return (
     <View ref={vue} collapsable={false} onLayout={() => onMesure?.(vue.current)} className={className}>
       {children}

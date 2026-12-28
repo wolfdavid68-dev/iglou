@@ -12,7 +12,7 @@ import { useCouleurs } from '@/theme';
 function IconeOnglet({ icone, focused, color, pastille }: { icone: string; focused: boolean; color: ColorValue; pastille: string }) {
   return (
     <View className={`h-8 w-16 items-center justify-center rounded-full ${focused ? pastille : ''}`}>
-      <Ionicons name={(focused ? icone : `${icone}-outline`) as NomIcone} size={22} color={color} />
+      <Ionicons name={(focused ? icone : `${icone}-outline`) as NomIcone} size={22} color={color as string} />
     </View>
   );
 }
