@@ -1,4 +1,4 @@
-import { ScrollViewStyleReset } from 'expo-router/html';
+import { ScrollViewStyleReset, useServerDocumentContext } from 'expo-router/html';
 import { type PropsWithChildren } from 'react';
 
 /**
@@ -6,10 +6,15 @@ import { type PropsWithChildren } from 'react';
  * navigateur). Les balises Apple permettent d'ajouter l'app à l'écran
  * d'accueil d'un iPhone et de l'ouvrir en plein écran, comme une vraie app ;
  * le manifeste fait de même pour Chrome.
+ *
+ * `headNodes` et `bodyNodes` portent les styles et les scripts de l'app : sans
+ * eux, l'export réussit mais la page reste blanche (depuis le SDK 58).
  */
 export default function Root({ children }: PropsWithChildren) {
+  const { bodyAttributes, bodyNodes, htmlAttributes, headNodes } = useServerDocumentContext();
+
   return (
-    <html lang="fr">
+    <html lang="fr" {...htmlAttributes}>
       <head>
         <meta charSet="utf-8" />
         <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
@@ -24,8 +29,12 @@ export default function Root({ children }: PropsWithChildren) {
         {/* Chrome (Android, ordinateur) : rend l'app installable. */}
         <link rel="manifest" href="/manifest.webmanifest" />
         <ScrollViewStyleReset />
+        {headNodes}
       </head>
-      <body>{children}</body>
+      <body {...bodyAttributes}>
+        {children}
+        {bodyNodes}
+      </body>
     </html>
   );
 }
